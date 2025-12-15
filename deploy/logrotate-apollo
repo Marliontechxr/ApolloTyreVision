@@ -1,0 +1,8 @@
+/home/pi/apollo/logs/*.log {
+    weekly
+    rotate 4
+    compress
+    missingok
+    notifempty
+    create 644 pi pi
+}

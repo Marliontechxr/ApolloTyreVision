@@ -1,0 +1,16 @@
+[Unit]
+Description=Apollo Vision Backend (OpenCV + FastAPI)
+After=network.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/apollo/backend
+ExecStart=/home/pi/apollo/backend/venv/bin/python main.py
+Restart=always
+RestartSec=5
+StandardOutput=append:/home/pi/apollo/logs/vision.log
+StandardError=append:/home/pi/apollo/logs/vision-error.log
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

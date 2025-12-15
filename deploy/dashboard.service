@@ -1,0 +1,17 @@
+[Unit]
+Description=Apollo Next.js Dashboard
+After=network.target vision-backend.service
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/apollo/frontend
+ExecStart=/usr/bin/npm start
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+Environment=PORT=3000
+StandardOutput=append:/home/pi/apollo/logs/dashboard.log
+StandardError=append:/home/pi/apollo/logs/dashboard-error.log
+
+[Install]
+WantedBy=multi-user.target
